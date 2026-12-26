@@ -133,7 +133,8 @@ class MMCE(object):
 
             # get max confidence and according label
             if X_batch.ndim == 1:
-                confidence, labels = X_batch, np.where(X_batch > 0.5, np.ones_like(X_batch), np.zeros_like(X_batch))
+                labels = np.where(X_batch > 0.5, np.ones_like(X_batch), np.zeros_like(X_batch))
+                confidence = np.maximum(X_batch, 1.0 - X_batch)
             elif X_batch.ndim == 2:
                 confidence, labels = np.max(X_batch, axis=1), np.argmax(X_batch, axis=1)
             else:
@@ -156,3 +157,4 @@ class MMCE(object):
 
         mmce = np.mean(mmce)
         return mmce
+
