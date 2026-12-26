@@ -158,6 +158,8 @@ class _Miscalibration(object):
         else:
             assert isinstance(X, (list, tuple)), 'Parameter \'X\' must be type list on batched mode.'
             assert isinstance(y, (list, tuple)), 'Parameter \'y\' must be type list on batched mode.'
+            if len(X) != len(y):
+                raise ValueError("X and y must have the same number of batches.")
             X, y = [x for x in X], [y_ for y_ in y]
 
         # if input X is of type "np.ndarray", convert first axis to list
